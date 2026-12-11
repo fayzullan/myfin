@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shaxsiy daromad va xarajatlarni hisobga olish ilovasi">
+    <title>Mening moliyam</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="auth" id="auth">
+        <form class="auth-card" id="authForm" novalidate>
+            <div class="row">
+                <h1 id="authTitle">Tizimga kirish</h1>
+                <button type="button" class="icon-btn" data-theme aria-label="Mavzuni o'zgartirish">🌙</button>
+            </div>
+            <p class="muted" id="authSub">Davom etish uchun ma'lumotlaringizni kiriting</p>
+            <label for="login">Foydalanuvchi nomi</label>
+            <input id="login" autocomplete="username" required>
+            <label for="password">Parol</label>
+            <input id="password" type="password" autocomplete="current-password" required>
+            <p class="error" id="authError" role="alert"></p>
+            <button class="primary-btn block" id="authSubmit">Kirish</button>
+            <p class="muted center" id="demoHint">Sinov hisobi: <strong>admin / 1234</strong></p>
+            <p class="muted center"><span id="switchText">Akkauntingiz yo'qmi?</span>
+                <button type="button" class="link-btn" id="authSwitch">Ro'yxatdan o'tish</button></p>
+        </form>
+    </main>
+
+    <div class="container" id="app" hidden>
+        <header class="header">
+            <div>
+                <h1>Mening moliyam</h1>
+                <p class="muted">Salom, <strong id="userName"></strong>. Daromad va xarajatlaringiz bir joyda.</p>
+            </div>
+            <div class="actions">
+                <button class="icon-btn" data-theme aria-label="Mavzuni o'zgartirish">🌙</button>
+                <button class="primary-btn" id="addBtn">Qo'shish</button>
+                <button class="secondary-btn" id="logoutBtn">Chiqish</button>
+            </div>
+        </header>
+
+        <section class="cards" aria-label="Umumiy ko'rsatkichlar">
+            <div class="card"><span>Jami balans</span><h2 id="totalBalance">0</h2></div>
+            <div class="card"><span>Daromad</span><h2 id="totalIncome" class="green">0</h2></div>
+            <div class="card"><span>Xarajat</span><h2 id="totalExpense" class="red">0</h2></div>
+        </section>
+
+        <section class="toolbar" aria-label="Filtrlar">
+            <input type="search" id="q" placeholder="Izoh yoki kategoriya bo'yicha qidirish" aria-label="Qidirish">
+            <select id="fType" aria-label="Turi bo'yicha"><option value="">Barcha turlar</option><option>Daromad</option><option>Xarajat</option></select>
+            <input type="month" id="fMonth" aria-label="Oy bo'yicha">
+            <button class="secondary-btn" id="exportBtn">CSV yuklab olish</button>
+        </section>
+
+        <div class="layout">
+            <section class="panel">
+                <div class="row"><h3>Operatsiyalar</h3><span class="muted" id="countLabel"></span></div>
+                <div class="scroll">
+                    <table>
+                        <thead><tr><th>Izoh</th><th>Kategoriya</th><th>Sana</th><th class="right">Summa (so'm)</th><th></th></tr></thead>
+                        <tbody id="txList"></tbody>
+                    </table>
+                </div>
+                <p class="empty" id="empty" hidden>Operatsiya topilmadi. «Qo'shish» tugmasi orqali birinchisini kiriting.</p>
+            </section>
+            <aside class="panel">
+                <h3>Xarajatlar kategoriyasi bo'yicha</h3>
+                <ul class="bars" id="bars"></ul>
+            </aside>
+        </div>
+    </div>
+
+    <dialog id="modal">
+        <form id="txForm">
+            <div class="row"><h3 id="modalTitle">Operatsiya qo'shish</h3>
+                <button type="button" class="close-btn" id="closeBtn" aria-label="Yopish">&times;</button></div>
+            <input type="hidden" id="txId">
+            <div class="form-group"><label for="desc">Izoh</label>
+                <input id="desc" maxlength="60" placeholder="Masalan, oziq-ovqat" required></div>
+            <div class="form-group"><label for="type">Turi</label>
+                <select id="type"><option>Xarajat</option><option>Daromad</option></select></div>
+            <div class="form-group"><label for="cat">Kategoriya</label><select id="cat"></select></div>
+            <div class="form-group"><label for="date">Sana</label><input type="date" id="date" required></div>
+            <div class="form-group"><label for="amount">Summa (so'm)</label>
+                <input type="number" id="amount" min="1" step="1" placeholder="0" required></div>
+            <div class="modal-buttons">
+                <button type="button" class="secondary-btn" id="cancelBtn">Bekor qilish</button>
+                <button class="primary-btn">Saqlash</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>
