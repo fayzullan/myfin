@@ -6,6 +6,8 @@ body.light-mode {
     --bg: #f4f6f5; --card: #fff; --border: #dce2de; --text: #141715; --muted: #5c6660;
     --input: #f9fbfa; --green: #2f8f5b; --red: #c0443f; --on-green: #fff;
 }
+:root { color-scheme: dark; }
+body.light-mode { color-scheme: light; }
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
 body { background: var(--bg); color: var(--text); padding: 40px 20px; transition: background .3s, color .3s; }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
@@ -82,3 +84,6 @@ dialog .row { margin-bottom: 18px; }
 @media (max-width: 800px) { .layout, .toolbar { grid-template-columns: 1fr; } }
 @media (max-width: 650px) { body { padding: 24px 14px; } .cards { grid-template-columns: 1fr; } .auth-card { padding: 26px 22px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.lang-btn { font-size: 13px; font-weight: 700; }
+td:nth-child(3) { white-space: nowrap; }
